@@ -1,4 +1,3 @@
-// Primero definimos los tipos para asegurar que no cometamos errores (TypeScript Magic ✨)
 export type Translation = {
   es: string;
   en: string;
@@ -6,104 +5,50 @@ export type Translation = {
   fr: string;
 };
 
-export type Technology = {
-  name: string;
-  bgColor: string;
-  textColor: string;
-};
-
-export type Project = {
+type Project = {
   name: string;
   image: string;
-  github: string;
-  preview?: string; // El signo de interrogación significa que es opcional (no todos tienen preview)
-  technologies: Technology[];
+  github?: string;
+  preview?: string;
+  technologies: string[];
   description: Translation;
 };
 
-// Aquí está tu base de datos centralizada
 export const projectsData: Project[] = [
   {
-    name: "Bloge",
-    image: "/bloge.webp",
-    github: "https://github.com/alexhl0723/blogee",
-    preview: "https://blogereal.vercel.app/",
-    technologies: [
-      { name: "Astro", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "Tailwind CSS", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "TypeScript", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "JavaScript", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "React", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" }
-    ],
+    name: "Ztrix Labs",
+    image: "/ztrix-labs.webp",
+    preview: "https://ztrixlabs.com/",
+    technologies: ["Next.js", "React", "TypeScript", "Playwright"],
     description: {
-      es: "Mi blog aun en desarrollo con el diseño y las funcionalidades ya desarrolladas.",
-      en: "My blog still in development with the design and the functionalities already developed.",
-      ja: "私のブログはまだ開発中ですが、デザインと機能部分はすでに開発されています。",
-      fr: "Mon blog encore en développement avec le design et les fonctionnalités déjà développées."
+      es: "Sitio bilingüe para presentar servicios de diseño web y software a medida, mostrar proyectos y recibir consultas.",
+      en: "Bilingual website for promoting web design and custom software services, showcasing projects and receiving inquiries.",
+      ja: "ウェブデザインとカスタムソフトウェア開発のサービスや制作事例を紹介し、問い合わせを受け付ける二言語サイト。",
+      fr: "Site bilingue qui présente des services de conception web et de développement sur mesure, ainsi que des réalisations et un formulaire de contact."
+    }
+  },
+  {
+    name: "Luvia",
+    image: "/luvia.webp",
+    preview: "https://ztrixlabs.com/proyectos/luvia",
+    technologies: ["Next.js", "Python", "FastAPI", "PostgreSQL"],
+    description: {
+      es: "SaaS de reservas para salones de belleza. Cada salón publica su catálogo y gestiona su agenda. La ficha muestra un salón de demostración.",
+      en: "Booking SaaS for beauty salons. Each salon can publish its catalog and manage its schedule. The project page shows a demo salon.",
+      ja: "美容サロン向けの予約SaaS。各店舗がメニューを公開し、予約を管理できます。紹介ページではデモ用のサロンを掲載しています。",
+      fr: "SaaS de réservation pour les salons de beauté. Chaque salon peut publier son catalogue et gérer son agenda. La fiche présente un salon de démonstration."
     }
   },
   {
     name: "Nautica Plus",
     image: "/reservaRes.webp",
     github: "https://github.com/alexhl0723/ReservaRestaurante",
-    technologies: [
-      { name: "Java", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "Javascript", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "Tailwind CSS", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "MySQL", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" }
-    ],
+    technologies: ["Java", "JavaScript", "Tailwind CSS", "MySQL"],
     description: {
-      es: "Aplicación web que permite a los usuarios registrar una reserva y gestionar sus reservas.",
-      en: "Web application that allows users to register and manage their reservations.",
-      ja: "ユーザーが予約を登録し、予約を管理できるWebアプリケーション。",
-      fr: "Application web permettant aux utilisateurs d’enregistrer une réservation et de gérer leurs réservations."
-    }
-  },
-  {
-    name: "Bot Discord",
-    image: "/BotMewin.webp",
-    github: "https://github.com/alexhl0723/botDiscord",
-    technologies: [
-      { name: "JavaScript", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "Node.js", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" }
-    ],
-    description: {
-      es: "Bot de Discord creado para hacer más divertida la experiencia con amigos en Discord.",
-      en: "Discord bot created to make the experience with friends on Discord more fun.",
-      ja: "Discordでの友達との体験をより楽しくするために作成されたDiscordボット。",
-      fr: "Bot Discord créé pour rendre l’expérience avec des amis sur Discord plus amusante."
-    }
-  },
-  {
-    name: "Bot Whatsapp",
-    image: "/botWhap.webp",
-    github: "https://github.com/alexhl0723/WhatAppbot",
-    technologies: [
-      { name: "Node.js", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "Javascript", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" }
-    ],
-    description: {
-      es: "Bot de whatsapp creado con comandos personalizados y funcionalidades para hacer más divertida la experiencia con amigos en whatsapp.",
-      en: "Whatsapp bot created with custom commands and features to make the experience with friends on Whatsapp more fun.",
-      ja: "カスタムコマンドや機能を備えたWhatsAppボットで、友達とのやり取りをより楽しくします。",
-      fr: "Bot Whatsapp avec des commandes personnalisées et des fonctionnalités amusantes pour vos amis."
-    }
-  },
-  {
-    name: "Translate",
-    image: "/translate.png",
-    github: "/",
-    preview: "https://translate.alexhl.me/",
-    technologies: [
-      { name: "Node.js", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "Javascript", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" },
-      { name: "Express", bgColor: "rgba(191, 219, 254, 0.1)", textColor: "#BFDBFE" }
-    ],
-    description: {
-      es: "App para traducir audios mp3 de diferentes idiomas al español.",
-      en: "App to translate mp3 audio from different languages into Spanish.",
-      ja: "さまざまな言語のmp3音声をスペイン語に翻訳するアプリ。",
-      fr: "Application pour traduire des audios mp3 de différentes langues vers l'espagnol."
+      es: "Aplicación web para registrar y gestionar reservas de restaurante.",
+      en: "Web application for booking and managing restaurant reservations.",
+      ja: "レストランの予約を登録・管理するウェブアプリ。",
+      fr: "Application web pour effectuer et gérer des réservations de restaurant."
     }
   }
 ];

@@ -4,24 +4,20 @@ import Analytics from "@vercel/analytics/astro";
 import Header from "../components/header.astro";
 import { translate } from "../utils/translate";
 
-const { locale } = translate(Astro.url.pathname);
-
-interface Props {
-  title: string;
-}
-
-const { title } = Astro.props;
+const { locale, t } = translate(Astro.url.pathname);
+const { title, description } = t.seo;
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="Portfolio de Alex Herbas - Desarrollador Web"
-    />
+    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>

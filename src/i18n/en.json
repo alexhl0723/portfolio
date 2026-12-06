@@ -1,4 +1,8 @@
 {
+    "seo": {
+        "title": "Alex Herbas | .NET and Angular Full-Stack Developer",
+        "description": "Alex Herbas is a full-stack developer with over two years of production experience in C#, .NET, SQL Server and Angular. Personal projects include Ztrix Labs and Luvia."
+    },
     "tooltips": {
         "home": "Home",
         "projects": "Projects",
@@ -10,7 +14,7 @@
     "index": {
         "greeting": "Hi, I'm Alex",
         "available": "Available for work",
-        "description": "Passionate about technology, looking for a dynamic environment where I can apply my knowledge, contribute to the team's success, and continue developing professionally.",
+        "description": "I’m a full-stack developer with over two years of production experience using C#, .NET, SQL Server and Angular at Myper Software. I build my own projects with React and Next.js. This portfolio uses Astro and Vue.js.",
         "download_cv": "Download CV"
     },
     "header": {
@@ -20,19 +24,21 @@
     },
     "projects": {
         "title": "Projects",
-        "description": "Transforming ideas into code"
+        "description": "Personal projects and earlier work",
+        "source": "View source code",
+        "preview": "View project"
     },
     "skills": {
         "title": "Technical Skills",
-        "description": "Set of technologies and knowledge that I acquired throughout my professional career.",
+        "description": "Technologies I use in production and in my own projects.",
         "skillSection": {
             "frontend": "Frontend",
-            "backend": "Backend"
+            "backend": "Backend and Data"
         }
     },
     "footer": {
         "myName": "Alex Herbas",
-        "description": "Developer and designer passionate about creating exceptional web experiences.",
+        "description": "Full-stack developer with experience in .NET, SQL Server and Angular.",
         "quickLinks": "Quick Links",
         "start": "start",
         "projects": "projects",
@@ -56,8 +62,8 @@
         "cv": "Download CV"
     },
     "timeline": {
-        "title": "My Experience",
-        "description": "My professional and educational journey in web development",
+        "title": "Experience and Education",
+        "description": "My work at Myper Software and my education in computing.",
         "current": "Current",
         "workTogether": "Let's work together?",
         "available": "I'm available for new projects and opportunities",

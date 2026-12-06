@@ -1,45 +1,42 @@
 ---
-import  {translate}  from '../utils/translate'
+import { translate } from '../utils/translate';
 import Github from "../icons/github.astro";
 import EyeCode from "../icons/eyeCode.astro";
 import { projectsData } from "../content/info";
 
-const {locale, t} = translate(Astro.url.pathname);
-
-const projects = projectsData.map(project => ({
-    ...project,
-    description: project.description[locale as keyof typeof project.description] || project.description.es
-}));
+const { locale, t } = translate(Astro.url.pathname);
 ---
 
 <section id={t.links.projects} class="py-12 sm:py-16 md:py-24">
     <div class="max-w-6xl mx-auto px-3 sm:px-4">
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold dark:text-white/80 text-center mb-2 sm:mb-4">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white/80 text-center mb-2 sm:mb-4">
             {t.projects.title}
             <span>👨‍💻</span>
         </h2>
-        <p class="text-sm sm:text-lg md:text-xl text-center dark:text-gray-400 mb-8 sm:mb-12">
+        <p class="text-sm sm:text-lg md:text-xl text-center text-gray-400 mb-8 sm:mb-12">
             {t.projects.description}
         </p>
 
         <div class="projects-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-            {projects.map((project: any) => (
+            {projectsData.map((project) => (
                 /* 👇 Nuevo contenedor wrapper para que GSAP lo anime 👇 */
                 <div class="project-wrapper"> 
-                    <article class="h-full dark:bg-black/20 rounded-xl overflow-hidden hover:scale-105 transition-all duration-300 border dark:border-gray-800">
+                    <article class="h-full bg-black/20 rounded-xl overflow-hidden hover:scale-105 transition-all duration-300 border border-gray-800">
                         <div class="relative group">
                             <img 
                                 src={project.image} 
-                                alt={`${project.name} Preview`}
-                                class="w-full aspect-video object-cover"
+                                alt=""
+                                class="w-full aspect-video object-cover object-top"
                             />
-                            <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity [@media(hover:none)]:items-end [@media(hover:none)]:justify-end [@media(hover:none)]:bg-transparent [@media(hover:none)]:p-3 [@media(hover:none)]:opacity-100">
                                 <div class="flex gap-4">
-                                    <a href={project.github} target="_blank" class="bg-[#1e1e28] p-2 rounded-full hover:scale-110 transition-transform">
-                                        <Github class="w-5 h-5 sm:w-6 sm:h-6"/>
-                                    </a>
+                                    {project.github && (
+                                        <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${t.projects.source} – ${project.name}`} class="bg-[#1e1e28] p-2 rounded-full hover:scale-110 transition-transform">
+                                            <Github class="w-5 h-5 sm:w-6 sm:h-6"/>
+                                        </a>
+                                    )}
                                     {project.preview && (
-                                        <a href={project.preview} target="_blank" class="bg-[#1e1e28] p-2 rounded-full hover:scale-110 transition-transform">
+                                        <a href={project.preview} target="_blank" rel="noopener noreferrer" aria-label={`${t.projects.preview} – ${project.name}`} class="bg-[#1e1e28] p-2 rounded-full hover:scale-110 transition-transform">
                                             <EyeCode class="w-5 h-5 sm:w-6 sm:h-6"/>
                                         </a>
                                     )}
@@ -48,16 +45,15 @@ const projects = projectsData.map(project => ({
                         </div>
         
                         <div class="p-4 sm:p-6">
-                            <h3 class="text-lg sm:text-xl dark:text-white/80 font-semibold mb-1 sm:mb-2">{project.name}</h3>
-                            <p class="text-sm sm:text-base dark:text-gray-400 mb-3 sm:mb-4">
-                                {project.description}
+                            <h3 class="text-lg sm:text-xl text-white/80 font-semibold mb-1 sm:mb-2">{project.name}</h3>
+                            <p class="text-sm sm:text-base text-gray-400 mb-3 sm:mb-4">
+                                {project.description[locale]}
                             </p>
         
                             <div class="flex flex-wrap gap-1 sm:gap-2">
-                                {project.technologies.map((tech: any) => (
-                                    <span class="dark:text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full"
-                                        style={`background-color: ${tech.bgColor}; color: ${tech.textColor};`}>
-                                        {tech.name}
+                                {project.technologies.map((technology) => (
+                                    <span class="text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full bg-blue-200/10 text-blue-200">
+                                        {technology}
                                     </span>
                                 ))}
                             </div>

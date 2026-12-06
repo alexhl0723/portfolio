@@ -1,4 +1,8 @@
 {
+  "seo": {
+    "title": "Alex Herbas | .NET・Angular フルスタック開発者",
+    "description": "C#、.NET、SQL Server、Angularを使った本番開発に2年以上携わるフルスタック開発者、Alex Herbasのポートフォリオ。個人プロジェクトはZtrix LabsとLuvia。"
+  },
   "tooltips": {
     "home": "ホーム",
     "projects": "プロジェクト",
@@ -10,7 +14,7 @@
   "index": {
     "greeting": "こんにちは、アレックスです",
     "available": "勤務可能",
-    "description": "技術への情熱を持ち、知識を活かしてチームの成功に貢献し、専門的に成長できるダイナミックな環境を求めています。",
+    "description": "Myper Softwareで、C#、.NET、SQL Server、Angularを用いた本番システムの開発に2年以上携わっているフルスタック開発者です。個人プロジェクトではReactとNext.jsを使っています。このポートフォリオにはAstroとVue.jsを使用しています。",
     "download_cv": "履歴書をダウンロード"
   },
   "header": {
@@ -20,19 +24,21 @@
   },
   "projects": {
     "title": "プロジェクト",
-    "description": "アイデアをコードに変える"
+    "description": "個人プロジェクトと過去の制作実績",
+    "source": "ソースコードを見る",
+    "preview": "プロジェクトを見る"
   },
   "skills": {
     "title": "技術スキル",
-    "description": "これまでの経験で身につけた技術や知識の集大成です。",
+    "description": "本番環境や個人プロジェクトで使用している技術です。",
     "skillSection": {
       "frontend": "フロントエンド",
-      "backend": "バックエンド"
+      "backend": "バックエンド・データ"
     }
   },
   "footer": {
     "myName": "アレックス・エルバス",
-    "description": "卓越したウェブ体験を創造することに情熱を注ぐ開発者兼デザイナー。",
+    "description": ".NET、SQL Server、Angularの実務経験を持つフルスタック開発者です。",
     "quickLinks": "クイックリンク",
     "start": "ホーム",
     "projects": "プロジェクト",
@@ -56,8 +62,8 @@
     "cv": "履歴書をダウンロード"
   },
   "timeline": {
-    "title": "私の経験",
-    "description": "私のプロフェッショナルな経験と教育的な旅をウェブ開発で",
+    "title": "職歴と学歴",
+    "description": "Myper Softwareでの実務経験と情報技術の学歴。",
     "current": "現在",
     "workTogether": "一緒に働きませんか？",
     "available": "新しいプロジェクトと機会のために私を待っています",

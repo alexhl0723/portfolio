@@ -1,12 +1,7 @@
 {
     "seo": {
-        "title": "Alex Herbas - Desarrollador Web Full Stack | Portfolio",
-        "description": "Portfolio de Alex Herbas, Desarrollador Web Full Stack especializado en JavaScript, React, Node.js y tecnologías modernas. Apasionado por crear experiencias web excepcionales.",
-        "keywords": "desarrollador web, full stack, JavaScript, React, Node.js, portfolio, programador, desarrollo frontend, desarrollo backend, diseño web, Alex Herbas",
-        "ogTitle": "Alex Herbas - Desarrollador Web Full Stack",
-        "ogDescription": "Desarrollador Web apasionado por la tecnología. Especializado en crear soluciones innovadoras con JavaScript, React y Node.js.",
-        "twitterTitle": "Alex Herbas - Desarrollador Web Full Stack",
-        "twitterDescription": "Portfolio de Alex Herbas - Desarrollador Web especializado en tecnologías modernas"
+        "title": "Alex Herbas | Desarrollador full stack .NET y Angular",
+        "description": "Alex Herbas, desarrollador full stack con más de dos años en producción con C#, .NET, SQL Server y Angular. Sus proyectos propios incluyen Ztrix Labs y Luvia."
     },
     "tooltips": {
         "home": "Inicio",
@@ -19,7 +14,7 @@
     "index": {
         "greeting": "Hola, soy Alex",
         "available": "Disponible para trabajar",
-        "description": "Apasionado por la tecnología, que busca un entorno dinámico, donde pueda aplicar mis conocimientos, contribuir al éxito del equipo y seguir desarrollándome profesionalmente.",
+        "description": "Soy desarrollador full stack con más de dos años de experiencia en producción con C#, .NET, SQL Server y Angular en Myper Software. Desarrollo proyectos propios con React y Next.js. Este portafolio usa Astro y Vue.js.",
         "download_cv": "Descargar CV"
     },
     "header": {
@@ -29,19 +24,21 @@
     },
     "projects": {
         "title": "Proyectos",
-        "description": "Transformando ideas en código"
+        "description": "Proyectos propios y trabajos anteriores",
+        "source": "Ver código",
+        "preview": "Ver proyecto"
     },
     "skills": {
         "title": "Habilidades Técnicas",
-        "description": "Conjunto de tecnologías y conocimientos que he adquirido a lo largo de mi trayectoria profesional.",
+        "description": "Tecnologías que uso en producción y en mis proyectos propios.",
         "skillSection": {
             "frontend": "Frontend",
-            "backend": "Backend"
+            "backend": "Backend y datos"
         }
     },
     "footer": {
         "myName": "Alex Herbas",
-        "description": "Desarrollador y diseñador apasionado por crear experiencias web excepcionales.",
+        "description": "Desarrollador full stack con experiencia en .NET, SQL Server y Angular.",
         "quickLinks": "Enlaces Rápidos",
         "start": "inicio",
         "projects": "proyectos",
@@ -65,8 +62,8 @@
         "cv": "Descargar CV"
     },
     "timeline": {
-        "title": "Mi Experiencia",
-        "description": "Mi trayectoria profesional y educativa en el desarrollo web",
+        "title": "Experiencia y formación",
+        "description": "Mi trabajo en Myper Software y mi formación en informática.",
         "current": "Actual",
         "workTogether": "¿Quieres trabajar juntos?",
         "available": "Estoy disponible para nuevos proyectos y oportunidades",
