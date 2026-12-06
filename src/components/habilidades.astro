@@ -19,13 +19,12 @@ const sections = [
         heading: "bg-blue-500/10 border-blue-500/20",
         highlight: "hover:border-blue-500/30",
         glow: "from-blue-500/10",
-        markColor: "text-blue-200",
         technologies: [
-            { name: "Angular", mark: "A" },
-            { name: "TypeScript", mark: "TS" },
+            { name: "Angular", svg: "angular" },
+            { name: "TypeScript", svg: "typescript" },
             { name: "React", Icon: React },
-            { name: "Next.js", mark: "N" },
-            { name: "Vue.js", mark: "Vue" },
+            { name: "Next.js", svg: "nextjs" },
+            { name: "Vue.js", svg: "vue" },
             { name: "Astro", Icon: Astroicon },
             { name: "JavaScript", Icon: JavaScript },
             { name: "HTML5", Icon: Html },
@@ -40,17 +39,16 @@ const sections = [
         heading: "bg-green-500/10 border-green-500/20",
         highlight: "hover:border-green-500/30",
         glow: "from-green-500/10",
-        markColor: "text-green-200",
         technologies: [
-            { name: "C#", mark: "C#" },
-            { name: ".NET 8", mark: ".NET" },
-            { name: "ASP.NET Core Web API", mark: "API" },
-            { name: "Entity Framework Core", mark: "EF" },
+            { name: "C#", svg: "csharp" },
+            { name: ".NET 8", svg: "dotnet" },
+            { name: "ASP.NET Core Web API", svg: "dotnet" },
+            { name: "Entity Framework Core", svg: "ef-core" },
             { name: "SQL Server", Icon: SqlServer },
-            { name: "Azure", mark: "Azure" },
-            { name: "Python", mark: "Py" },
-            { name: "FastAPI", mark: "API" },
-            { name: "PostgreSQL", mark: "Pg" },
+            { name: "Azure", svg: "azure" },
+            { name: "Python", svg: "python" },
+            { name: "FastAPI", svg: "fastapi" },
+            { name: "PostgreSQL", svg: "postgresql" },
             { name: "Node.js", Icon: Node },
         ],
     },
@@ -85,15 +83,13 @@ const iconClasses = "w-12 h-12 sm:w-14 sm:h-14 relative z-10 group-hover:scale-1
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
-                        {section.technologies.map(({ name, Icon, mark }) => (
+                        {section.technologies.map(({ name, Icon, svg }) => (
                             <div class:list={["skill-card group relative flex flex-col items-center justify-center p-6 gap-4 rounded-2xl bg-white/[0.02] border border-white/[0.05] hover:bg-white/[0.04] transition-all duration-500 overflow-hidden cursor-default", section.highlight]}>
                                 <div class:list={["absolute inset-0 bg-gradient-to-t to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none", section.glow]}></div>
                                 {Icon ? (
                                     <Icon class={iconClasses} />
                                 ) : (
-                                    <span aria-hidden="true" class:list={[iconClasses, "grid place-items-center rounded-xl border border-white/10 bg-white/5 text-sm font-bold", section.markColor]}>
-                                        {mark}
-                                    </span>
+                                    <img src={"/skills/" + svg + ".svg"} alt="" width="56" height="56" loading="lazy" decoding="async" class:list={[iconClasses, "object-contain"]} />
                                 )}
                                 <span class="text-center text-sm font-medium text-gray-400 group-hover:text-white transition-colors relative z-10">{name}</span>
                             </div>
