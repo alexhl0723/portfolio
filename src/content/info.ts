@@ -65,30 +65,6 @@ export const projectsData: Project[] = [
     }
   },
   {
-    name: "Mar a la vista",
-    image: "/mar-a-la-vista.webp",
-    preview: "https://mar.ztrixlabs.com/",
-    technologies: ["Next.js", "React", "TypeScript"],
-    description: {
-      es: "Visor del mar peruano que reúne mapas oficiales de oleaje y temperatura, con filtros por zona y fecha y contexto sobre El Niño.",
-      en: "A viewer for Peru’s coastal waters with official wave and temperature maps, area and date filters, and context on El Niño.",
-      ja: "ペルー沿岸の公式な波浪・海水温マップを地域と日付で確認できるビューア。エルニーニョの解説も掲載しています。",
-      fr: "Visualiseur des eaux côtières péruviennes. Il rassemble des cartes officielles de houle et de température, filtrables par zone et par date, et explique le phénomène El Niño."
-    }
-  },
-  {
-    name: "Kova",
-    image: "/kova.webp",
-    preview: "https://ztrixlabs.com/proyectos/kova",
-    technologies: ["Next.js", "TypeScript", "Supabase"],
-    description: {
-      es: "Plataforma de tiendas peruanas en desarrollo. Reúne catálogo, variantes e inventario y registra el pedido antes de abrir WhatsApp.",
-      en: "An e-commerce platform in development for Peruvian stores. It brings together catalog, variants, and inventory and saves the order before opening WhatsApp.",
-      ja: "ペルーの店舗向けに開発中のECプラットフォーム。商品カタログ、バリエーション、在庫を管理し、WhatsAppを開く前に注文を記録します。",
-      fr: "Plateforme e-commerce en cours de développement pour les boutiques péruviennes. Elle réunit catalogue, variantes et stock, et enregistre la commande avant d’ouvrir WhatsApp."
-    }
-  },
-  {
     name: "CobroAlerta",
     image: "/skills/android.svg",
     iconCover: true,
@@ -111,31 +87,6 @@ export const projectsData: Project[] = [
       en: "Wedding invitation platform with custom designs, household passes, per-guest RSVPs, and an event management dashboard.",
       ja: "デザインを選べる結婚式の招待プラットフォーム。家族ごとの招待リンク、ゲスト別の出欠確認、イベント管理画面を備えています。",
       fr: "Plateforme d’invitations de mariage avec modèles personnalisables, invitations par famille, confirmation par invité et tableau de bord pour les organisateurs."
-    }
-  },
-  {
-    name: "Homologa",
-    image: "/skills/fastapi.svg",
-    iconCover: true,
-    preview: "https://ztrixlabs.com/proyectos/homologa",
-    technologies: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL"],
-    description: {
-      es: "Plataforma en desarrollo para organizar requisitos y evidencias de contratistas, revisar documentos y consultar la habilitación por sede.",
-      en: "A platform in development for organizing contractor requirements and evidence, reviewing documents, and checking clearance by site.",
-      ja: "業者の要件や証拠書類を整理し、書類の審査と拠点ごとの入場資格確認を行う開発中のプラットフォーム。",
-      fr: "Plateforme en cours de développement pour organiser les exigences et justificatifs des prestataires, examiner les documents et vérifier les habilitations par site."
-    }
-  },
-  {
-    name: "Nautica Plus",
-    image: "/reservaRes.webp",
-    github: "https://github.com/alexhl0723/ReservaRestaurante",
-    technologies: ["Java", "JavaScript", "Tailwind CSS", "MySQL"],
-    description: {
-      es: "Aplicación web para registrar y gestionar reservas de restaurante.",
-      en: "Web application for booking and managing restaurant reservations.",
-      ja: "レストランの予約を登録・管理するウェブアプリ。",
-      fr: "Application web pour effectuer et gérer des réservations de restaurant."
     }
   }
 ];
