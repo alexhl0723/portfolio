@@ -9,7 +9,8 @@ import Github from '../icons/github.astro'
 import LinkedIn from '../icons/linkedIn.astro'
 import { translate } from '../utils/translate';
 
-const { t } = translate(Astro.url.pathname);
+const { locale, t } = translate(Astro.url.pathname);
+const cvHref = locale === 'es' ? '/CVAlexRodrigoHerbasLeiva.pdf' : '/CVAlexRodrigoHerbasLeiva-EN.pdf';
 ---
 
 <div class="social-bar flex bg-[#08101c7a] items-center justify-center w-auto gap-6 ease-in-out mt-4 px-5 py-2 m-auto rounded-full">
@@ -42,7 +43,7 @@ const { t } = translate(Astro.url.pathname);
   
   <div class="relative group tooltip-container">
     <div class="rounded-full social-icon">
-      <a href="/CVAlexRodrigoHerbasLeiva.pdf" download>
+      <a href={cvHref} download>
         <Cv class="w-10 h-10 social-svg text-white/80"/>
       </a>
     </div>
