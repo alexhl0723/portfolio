@@ -1,5 +1,9 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+import PortfolioCraft from './PortfolioCraft.astro';
+import Github from '../icons/github.astro';
+import LinkedIn from '../icons/linkedIn.astro';
+import { craftText } from '../content/portfolio-craft';
 import { projectsData } from '../content/info';
 import { portfolioCopy, toolkit } from '../content/portfolio-copy';
 import { timelineData } from '../utils/data';
@@ -8,11 +12,12 @@ import '../styles/portfolio.css';
 
 const { locale, t } = translate(Astro.url.pathname);
 const copy = portfolioCopy[locale];
+const craft = craftText[locale];
 const [myper, cibertec] = timelineData[locale];
 const cv = locale === 'es' ? '/CVAlexRodrigoHerbasLeiva.pdf' : '/CVAlexRodrigoHerbasLeiva-EN.pdf';
 const email = 'alexrodrigoherbas07@gmail.com';
 const languages = [['es', 'Español'], ['en', 'English'], ['fr', 'Français'], ['ja', '日本語']] as const;
-const nav = [['experience', t.timeline.experience], [t.links.projects, t.links.projects], [t.links.skills, t.links.skills], [t.links.contact, t.links.contact]];
+const nav = [['experience', t.timeline.experience], [t.links.projects, t.links.projects], ['kovaspace', craft.labNav], [t.links.skills, t.links.skills], [t.links.contact, t.links.contact]];
 const names = { es: 'Plataforma de bodas', en: 'Wedding platform', fr: 'Plateforme de mariage', ja: '結婚式の招待プラットフォーム' };
 const ordered = ['Ztrix Labs', 'Luvia', 'Shalom API', 'CobroAlerta', 'Audio Transcriber', 'Plataforma de bodas'].map((name, i) => {
   const item = projectsData.find((project) => project.name === name)!;
@@ -64,7 +69,7 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
           <span class="brand-mark" aria-hidden="true"><svg width="24" height="20" viewBox="0 0 28 20" fill="none"><path d="M2 15 6 5h1l4 10M4 11h5M14 5v10m8-10v10m-8-5h8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="14" r="1.25" fill="currentColor"/></svg></span><span class="brand-name">{copy.name}</span>
         </a>
         <nav class="site-nav" aria-label={copy.nav}>
-          {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+          {nav.map(([id, label]) => <a href={`#${id}`} class:list={{ 'lab-nav-item': id === 'kovaspace' }}>{label}</a>)}
         </nav>
         <div class="header-tools">
           <nav class="language-nav" aria-label={copy.languages}>
@@ -93,11 +98,19 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
             <a class="button primary" href={cv} download>{copy.resume}<svg class="icon" aria-hidden="true"><use href="#arrow-down" /></svg></a>
             <a class="button secondary" href={`#${t.links.contact}`}>{copy.contactCta}<svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
           </div>
-          <div class="hero-meta">
-            <span>{copy.location}</span>
-            <a href="https://github.com/alexhl0723" rel="me">GitHub<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-            <a href="https://www.linkedin.com/in/alexherbasleiva/" rel="me">LinkedIn<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-          </div>
+          <p class="hero-location">{copy.location}</p>
+          <nav class="profile-links" aria-label={craft.channels}>
+            <a href="https://github.com/alexhl0723" target="_blank" rel="me noopener noreferrer">
+              <span class="profile-icon" aria-hidden="true"><Github class="profile-logo" /></span><span><strong>GitHub</strong><small>{craft.code}</small></span>
+              <svg class="icon profile-arrow" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+              <span class="sr-only"> ({craft.external})</span>
+            </a>
+            <a href="https://www.linkedin.com/in/alexherbasleiva/" target="_blank" rel="me noopener noreferrer">
+              <span class="profile-icon" aria-hidden="true"><LinkedIn class="profile-logo" /></span><span><strong>LinkedIn</strong><small>{craft.profile}</small></span>
+              <svg class="icon profile-arrow" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+              <span class="sr-only"> ({craft.external})</span>
+            </a>
+          </nav>
         </div>
         <aside class="stack-panel" aria-labelledby="stack-heading">
           <h2 id="stack-heading">{copy.stackTitle}</h2>
@@ -132,6 +145,8 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
         </div>
       </section>
 
+      <PortfolioCraft locale={locale} section="cases" />
+
       <section class="section projects" id={t.links.projects} aria-labelledby="projects-heading">
         <div class="section-intro">
           <h2 id="projects-heading" class="section-heading">{copy.projects}</h2>
@@ -148,7 +163,7 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
                 <p class="subtle">{project.label}</p>
                 <p>{project.description[locale]}</p>
                 <ul class="tags">{project.technologies.map((tag) => <li>{tag}</li>)}</ul>
-                <a class="project-link" href={project.preview} aria-label={`${copy.projectAction}: ${project.title}`}>{copy.projectAction}<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+                <a class="project-link" href={project.preview} target="_blank" rel="noopener noreferrer" aria-label={`${copy.projectAction}: ${project.title} (${craft.external})`}>{copy.projectAction}<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
               </div>
             </article>
           ))}
@@ -159,13 +174,15 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
             <article class="project-row">
               <div><h4>{project.title}</h4><p class="subtle">{project.label}</p></div>
               <p>{project.description[locale]}</p>
-              <a class="project-link" href={project.name === 'Audio Transcriber' ? project.image : project.preview} aria-label={`${project.name === 'Audio Transcriber' ? copy.offlineDemo : copy.projectAction}: ${project.title}`}>
+              <a class="project-link" href={project.name === 'Audio Transcriber' ? project.image : project.preview} target="_blank" rel="noopener noreferrer" aria-label={`${project.name === 'Audio Transcriber' ? copy.offlineDemo : copy.projectAction}: ${project.title} (${craft.external})`}>
                 {project.name === 'Audio Transcriber' ? copy.offlineDemo : copy.projectAction}<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg>
               </a>
             </article>
           ))}
         </div>
       </section>
+
+      <PortfolioCraft locale={locale} section="lab" />
 
       <section class="section tools" id={t.links.skills} aria-labelledby="skills-heading">
         <h2 id="skills-heading" class="section-heading">{copy.tech}</h2>
@@ -194,6 +211,9 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
     <footer class="wrap footer"><span>© {new Date().getFullYear()} {copy.name}</span><a href={`#${t.links.home}`}>{t.links.home}</a></footer>
 
     <script>
+      import { setupPortfolioLab } from '../utils/portfolio-lab';
+      setupPortfolioLab();
+
       const form = document.querySelector<HTMLFormElement>('#contactForm');
       const submit = form?.querySelector<HTMLButtonElement>('button[type=submit]');
       const status = form?.querySelector<HTMLElement>('.form-status');
