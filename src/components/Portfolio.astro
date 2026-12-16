@@ -30,7 +30,14 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#16151d" />
+    <meta name="theme-color" content="#181523" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('alexhl-palette') === 'amber') {
+          document.documentElement.dataset.palette = 'amber';
+        }
+      } catch { /* Keep the default palette when storage is unavailable. */ }
+    </script>
     <meta name="description" content={copy.intro} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={defaultTitle} />
@@ -59,16 +66,25 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
         <nav class="site-nav" aria-label={copy.nav}>
           {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
         </nav>
-        <nav class="language-nav" aria-label={copy.languages}>
-          {languages.map(([code, label]) => (
-            <a href={`/${code}/`} hreflang={code} lang={code} aria-label={`${code.toUpperCase()} ${label}`} aria-current={code === locale ? 'page' : undefined}>{code.toUpperCase()}</a>
-          ))}
-        </nav>
+        <div class="header-tools">
+          <nav class="language-nav" aria-label={copy.languages}>
+            {languages.map(([code, label]) => (
+              <a href={`/${code}/`} hreflang={code} lang={code} aria-label={`${code.toUpperCase()} ${label}`} aria-current={code === locale ? 'page' : undefined}>{code.toUpperCase()}</a>
+            ))}
+          </nav>
+          <button class="palette-toggle" type="button" aria-label={t.tooltips.theme} title={t.tooltips.theme} aria-pressed="false" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="main" class="wrap" tabindex="-1">
       <section class="hero" id={t.links.home} aria-labelledby="hero-heading">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-orbit hero-orbit-outer"></div>
+          <div class="hero-orbit hero-orbit-inner"></div>
+        </div>
         <div class="hero-copy">
           <h1 id="hero-heading">{copy.name}<span>.</span></h1>
           <p class="hero-role">{copy.role}</p>
@@ -87,6 +103,7 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
           <h2 id="stack-heading">{copy.stackTitle}</h2>
           <div class="stack-diagram">
             <span class="stack-line" aria-hidden="true"></span>
+            <span class="stack-signal" aria-hidden="true"></span>
             {[['.NET / C#', copy.layers[0]], ['SQL Server / Azure', copy.layers[1]], ['Angular / React', copy.layers[2]]].map(([name, layer]) => (
               <div class="stack-item">
                 <span class="stack-point" aria-hidden="true"></span><div><strong>{name}</strong><span>{layer}</span></div>
@@ -207,15 +224,28 @@ const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`
         });
       }
 
-      // Animate only the connection between the stack layers, never the content.
+      const toggle = document.querySelector<HTMLButtonElement>('.palette-toggle');
+      if (toggle) {
+        const root = document.documentElement;
+        const updatePalette = (amber: boolean) => {
+          root.dataset.palette = amber ? 'amber' : 'violet';
+          toggle.setAttribute('aria-pressed', String(amber));
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', amber ? '#21181d' : '#181523');
+        };
+        updatePalette(root.dataset.palette === 'amber');
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          const amber = root.dataset.palette !== 'amber';
+          updatePalette(amber);
+          try { localStorage.setItem('alexhl-palette', amber ? 'amber' : 'violet'); } catch { /* In-memory preference still works. */ }
+        });
+      }
+
       const motion = '(prefers-reduced-motion: no-preference)';
       if (window.matchMedia(motion).matches) {
-        import('gsap').then(({ gsap }) => {
-          const media = gsap.matchMedia();
-          media.add(motion, () => {
-            gsap.from('.stack-line', { scaleY: 0, transformOrigin: 'top', duration: 0.72, ease: 'power3.out', clearProps: 'transform,transformOrigin' });
-          });
-        }).catch(() => { /* The diagram is complete without motion. */ });
+        import('../utils/portfolio-motion').then(({ animatePortfolio }) => animatePortfolio(motion)).catch(() => {
+          /* Nothing depends on motion to be visible or usable. */
+        });
       }
     </script>
   </body>
