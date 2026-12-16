@@ -1,0 +1,79 @@
+---
+import { craftText } from '../content/portfolio-craft';
+import '../styles/portfolio-craft.css';
+
+interface Props { locale: keyof typeof craftText; section: 'cases' | 'lab' }
+const { locale, section } = Astro.props;
+const t = craftText[locale];
+---
+{section === 'cases' ? (
+  <section class="section casebook" id="casos" aria-labelledby="cases-heading">
+    <div class="section-intro">
+      <h2 id="cases-heading" class="section-heading">{t.caseHeading}</h2>
+      <p>{t.caseIntro}</p>
+    </div>
+    <div class="case-files">
+      {t.cases.map((item) => (
+        <article class="case-file">
+          <h3>{item.title}</h3>
+          <div class="case-process">
+            <span class="case-line" aria-hidden="true"></span>
+            <ol class="case-flow">
+            {item.steps.map((step, i) => (
+              <li><span class="flow-marker" aria-hidden="true">{i + 1}</span><span>{step}</span></li>
+            ))}
+            </ol>
+          </div>
+          <dl class="case-grid">
+            {[item.problem, item.approach, item.impact].map((description, i) => (
+              <div><dt>{t.labels[i]}</dt><dd>{description}</dd></div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+) : (
+  <section class="section lab-section" id="kovaspace" aria-labelledby="lab-heading">
+    <div class="lab-layout">
+      <div class="lab-copy">
+        <h2 id="lab-heading" class="section-heading">{t.labTitle}</h2>
+        <p>{t.labIntro}</p>
+        <p>{t.labDescription}</p>
+        <a class="project-link" href="https://github.com/alexhl0723/deska-kova" target="_blank" rel="noopener noreferrer">
+          {t.repo}<span class="sr-only"> ({t.external})</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+        </a>
+      </div>
+      <figure class="room-lab" data-room data-position="clear" data-clear-message={t.clearNote} data-blocked-message={t.blockedNote}>
+        <div class="lab-controls" role="group" aria-label={t.roomLabel} hidden>
+          <span class="lab-indicator" aria-hidden="true"></span>
+          <button type="button" data-position="blocked" aria-pressed="false">{t.blocked}</button>
+          <button type="button" data-position="clear" aria-pressed="true">{t.clear}</button>
+        </div>
+        <svg class="lab-plan" viewBox="0 0 350 414" role="img" aria-label={t.roomLabel}>
+          <defs><pattern id="lab-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" class="lab-gridline"/></pattern></defs>
+          <rect x="35" y="36" width="280" height="340" rx="4" class="lab-floor" />
+          <rect x="35" y="36" width="280" height="340" rx="4" fill="url(#lab-grid)" />
+          <path d="M35 376V36H315V376H295 M210 376H35" class="lab-wall" />
+          <path d="M105 36H245" class="lab-window" />
+          <text x="175" y="24" text-anchor="middle" class="lab-caption">{t.windowLabel} · 140 cm</text>
+          <path d="M210 376A85 85 0 0 1 295 291V376Z" class="lab-door-zone"/>
+          <path d="M295 291V376" class="lab-door-line"/>
+          <circle cx="295" cy="376" r="3" class="lab-hinge" />
+          <rect x="48" y="102" width="140" height="190" rx="6" class="lab-bed"/>
+          <rect x="57" y="111" width="57" height="29" rx="5" class="lab-pillow"/>
+          <rect x="122" y="111" width="57" height="29" rx="5" class="lab-pillow"/>
+          <path d="M48 151H188" class="lab-blanket" />
+          <text x="118" y="208" text-anchor="middle" class="lab-furniture-text">{t.bed}</text>
+          <g class="lab-desk">
+            <rect x="209" y="68" width="85" height="40" rx="5" />
+            <text x="251.5" y="92" text-anchor="middle" class="lab-furniture-text">{t.desk}</text>
+          </g>
+          <text x="252.5" y="399" text-anchor="middle" class="lab-caption">85 cm</text>
+        </svg>
+        <figcaption class="lab-status" role="status"><span aria-hidden="true" class="lab-dot"></span><span class="lab-status-text">{t.clearNote}</span></figcaption>
+      </figure>
+    </div>
+  </section>
+)}
