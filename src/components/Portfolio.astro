@@ -1,0 +1,222 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import { projectsData } from '../content/info';
+import { portfolioCopy, toolkit } from '../content/portfolio-copy';
+import { timelineData } from '../utils/data';
+import { translate } from '../utils/translate';
+import '../styles/portfolio.css';
+
+const { locale, t } = translate(Astro.url.pathname);
+const copy = portfolioCopy[locale];
+const [myper, cibertec] = timelineData[locale];
+const cv = locale === 'es' ? '/CVAlexRodrigoHerbasLeiva.pdf' : '/CVAlexRodrigoHerbasLeiva-EN.pdf';
+const email = 'alexrodrigoherbas07@gmail.com';
+const languages = [['es', 'Español'], ['en', 'English'], ['fr', 'Français'], ['ja', '日本語']] as const;
+const nav = [['experience', t.timeline.experience], [t.links.projects, t.links.projects], [t.links.skills, t.links.skills], [t.links.contact, t.links.contact]];
+const names = { es: 'Plataforma de bodas', en: 'Wedding platform', fr: 'Plateforme de mariage', ja: '結婚式の招待プラットフォーム' };
+const ordered = ['Ztrix Labs', 'Luvia', 'Shalom API', 'CobroAlerta', 'Audio Transcriber', 'Plataforma de bodas'].map((name, i) => {
+  const item = projectsData.find((project) => project.name === name)!;
+  return { ...item, label: copy.projectLabels[i], title: name === 'Plataforma de bodas' ? names[locale] : name };
+});
+const dimensions: Record<string, [number, number]> = {
+  'Ztrix Labs': [960, 540],
+  Luvia: [1280, 820],
+  'Shalom API': [1280, 820],
+};
+const defaultTitle = `${copy.name} | ${copy.role} · .NET, SQL Server & Angular`;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#16151d" />
+    <meta name="description" content={copy.intro} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={defaultTitle} />
+    <meta property="og:description" content={copy.intro} />
+    <meta property="og:url" content={`https://alexhl.me/${locale}/`} />
+    <link rel="canonical" href={`https://alexhl.me/${locale}/`} />
+    {languages.map(([code]) => <link rel="alternate" hreflang={code} href={`https://alexhl.me/${code}/`} />)}
+    <link rel="alternate" hreflang="x-default" href="https://alexhl.me/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{defaultTitle}</title>
+    <Analytics />
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbol-library" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" /></symbol>
+      <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4v12m-4-4 4 4 4-4M5 20h14" /></symbol>
+      <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
+    </svg>
+    <a class="skip-link" href="#main">{copy.skip}</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={`/${locale}/`}>
+          <span class="brand-mark" aria-hidden="true"><svg width="24" height="20" viewBox="0 0 28 20" fill="none"><path d="M2 15 6 5h1l4 10M4 11h5M14 5v10m8-10v10m-8-5h8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="14" r="1.25" fill="currentColor"/></svg></span><span class="brand-name">{copy.name}</span>
+        </a>
+        <nav class="site-nav" aria-label={copy.nav}>
+          {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+        </nav>
+        <nav class="language-nav" aria-label={copy.languages}>
+          {languages.map(([code, label]) => (
+            <a href={`/${code}/`} hreflang={code} lang={code} aria-label={`${code.toUpperCase()} ${label}`} aria-current={code === locale ? 'page' : undefined}>{code.toUpperCase()}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap" tabindex="-1">
+      <section class="hero" id={t.links.home} aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <h1 id="hero-heading">{copy.name}<span>.</span></h1>
+          <p class="hero-role">{copy.role}</p>
+          <p class="hero-desc">{copy.intro}</p>
+          <div class="hero-actions">
+            <a class="button primary" href={cv} download>{copy.resume}<svg class="icon" aria-hidden="true"><use href="#arrow-down" /></svg></a>
+            <a class="button secondary" href={`#${t.links.contact}`}>{copy.contactCta}<svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
+          </div>
+          <div class="hero-meta">
+            <span>{copy.location}</span>
+            <a href="https://github.com/alexhl0723" rel="me">GitHub<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+            <a href="https://www.linkedin.com/in/alexherbasleiva/" rel="me">LinkedIn<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+          </div>
+        </div>
+        <aside class="stack-panel" aria-labelledby="stack-heading">
+          <h2 id="stack-heading">{copy.stackTitle}</h2>
+          <div class="stack-diagram">
+            <span class="stack-line" aria-hidden="true"></span>
+            {[['.NET / C#', copy.layers[0]], ['SQL Server / Azure', copy.layers[1]], ['Angular / React', copy.layers[2]]].map(([name, layer]) => (
+              <div class="stack-item">
+                <span class="stack-point" aria-hidden="true"></span><div><strong>{name}</strong><span>{layer}</span></div>
+              </div>
+            ))}
+          </div>
+        </aside>
+      </section>
+
+      <section class="section experience" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" class="section-heading">{copy.experience}</h2>
+        <div class="experience-grid">
+          <div class="work-intro">
+            <p class="subtle">{myper.date}</p>
+            <h3>{myper.title}</h3>
+            <p class="company">{myper.company} <span>· {copy.location}</span></p>
+            <p>{copy.myperIntro}</p>
+          </div>
+          <dl class="outcomes">
+            {copy.outcomes.map(([heading, detail]) => <div><dt>{heading}</dt><dd>{detail}</dd></div>)}
+          </dl>
+        </div>
+        <div class="education">
+          <h3>{copy.education}</h3>
+          <p><strong>{cibertec.company}</strong><span>{cibertec.title} · {cibertec.date}</span></p>
+        </div>
+      </section>
+
+      <section class="section projects" id={t.links.projects} aria-labelledby="projects-heading">
+        <div class="section-intro">
+          <h2 id="projects-heading" class="section-heading">{copy.projects}</h2>
+          <p>{copy.projectsIntro}</p>
+        </div>
+        <div class="featured-grid">
+          {ordered.slice(0, 3).map((project, i) => (
+            <article class:list={['feature', { 'feature-lead': i === 0 }]}>
+              <div class="feature-media">
+                <img src={project.image} alt="" width={dimensions[project.name]?.[0] ?? 128} height={dimensions[project.name]?.[1] ?? 128} loading="lazy" decoding="async" />
+              </div>
+              <div class="feature-copy">
+                <h3>{project.title}</h3>
+                <p class="subtle">{project.label}</p>
+                <p>{project.description[locale]}</p>
+                <ul class="tags">{project.technologies.map((tag) => <li>{tag}</li>)}</ul>
+                <a class="project-link" href={project.preview} aria-label={`${copy.projectAction}: ${project.title}`}>{copy.projectAction}<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <h3 class="more-heading">{copy.ownProjects}</h3>
+        <div class="more-projects">
+          {ordered.slice(3).map((project) => (
+            <article class="project-row">
+              <div><h4>{project.title}</h4><p class="subtle">{project.label}</p></div>
+              <p>{project.description[locale]}</p>
+              <a class="project-link" href={project.name === 'Audio Transcriber' ? project.image : project.preview} aria-label={`${project.name === 'Audio Transcriber' ? copy.offlineDemo : copy.projectAction}: ${project.title}`}>
+                {project.name === 'Audio Transcriber' ? copy.offlineDemo : copy.projectAction}<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section tools" id={t.links.skills} aria-labelledby="skills-heading">
+        <h2 id="skills-heading" class="section-heading">{copy.tech}</h2>
+        <dl class="skills">
+          {toolkit.map((items, i) => <div><dt>{copy.groups[i]}</dt><dd><ul class="tags">{items.map((tag) => <li>{tag}</li>)}</ul></dd></div>)}
+        </dl>
+      </section>
+
+      <section class="contact" id={t.links.contact} aria-labelledby="contact-heading">
+        <div>
+          <h2 id="contact-heading" class="section-heading">{copy.contact}</h2>
+          <p>{copy.contactText}</p>
+          <a class="contact-email" href={`mailto:${email}`}>{email}<svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+        </div>
+        <form id="contactForm" class="contact-form" method="post" action="/api/contact" data-sending={copy.sending} data-sent={copy.sent} data-failed={copy.failed}>
+          <div class="form-fields">
+            <label>{t.footer.contactMail.name}<input name="name" autocomplete="name" required maxlength="120" /></label>
+            <label>{t.footer.contactMail.email}<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          </div>
+          <label>{t.footer.contactMail.message}<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+          <button class="button primary" type="submit"><span>{copy.send}</span><svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="wrap footer"><span>© {new Date().getFullYear()} {copy.name}</span><a href={`#${t.links.home}`}>{t.links.home}</a></footer>
+
+    <script>
+      const form = document.querySelector<HTMLFormElement>('#contactForm');
+      const submit = form?.querySelector<HTMLButtonElement>('button[type=submit]');
+      const status = form?.querySelector<HTMLElement>('.form-status');
+      if (form && submit && status) {
+        const label = submit.querySelector('span');
+        const initial = label?.textContent ?? '';
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          if (submit.disabled) return;
+          submit.disabled = true;
+          if (label) label.textContent = form.dataset.sending ?? initial;
+          status.textContent = '';
+          delete status.dataset.state;
+          try {
+            const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+            const result = response.ok ? await response.json() : null;
+            if (!result?.success) throw new Error('Contact response unsuccessful');
+            status.dataset.state = 'success';
+            status.textContent = form.dataset.sent ?? '';
+            form.reset();
+          } catch {
+            status.dataset.state = 'error';
+            status.textContent = form.dataset.failed ?? '';
+          } finally {
+            submit.disabled = false;
+            if (label) label.textContent = initial;
+          }
+        });
+      }
+
+      // Animate only the connection between the stack layers, never the content.
+      const motion = '(prefers-reduced-motion: no-preference)';
+      if (window.matchMedia(motion).matches) {
+        import('gsap').then(({ gsap }) => {
+          const media = gsap.matchMedia();
+          media.add(motion, () => {
+            gsap.from('.stack-line', { scaleY: 0, transformOrigin: 'top', duration: 0.72, ease: 'power3.out', clearProps: 'transform,transformOrigin' });
+          });
+        }).catch(() => { /* The diagram is complete without motion. */ });
+      }
+    </script>
+  </body>
+</html>
